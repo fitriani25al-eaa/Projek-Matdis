@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pohon Berakar Solver</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <!-- KIRI -->
+        <div class="hero-left">
+
+            <span class="badge">
+                Matematika Diskrit
+            </span>
+
+            <h1>
+                Website Interaktif
+                Materi Pohon Berakar
+            </h1>
+
+            <p>
+                Pelajari root, parent, child,
+                leaf, level, dan lakukan
+                perhitungan otomatis.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button onclick="showMateri()">
+                    Materi
+                </button>
+
+                <button onclick="showKalkulator()">
+                    Kalkulator
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- KANAN -->
+        <div class="hero-right">
+
+            <div class="tree-box">
+
+                <div class="node root-node">A</div>
+
+                <div class="line line1"></div>
+                <div class="line line2"></div>
+
+                <div class="node child1">B</div>
+                <div class="node child2">C</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- CONTAINER -->
+    <div class="container">
+
+        <!-- MATERI -->
+        <div class="materi-card hidden" id="materiBox">
+
+            <h2>Materi Pohon Berakar</h2>
+
+            <p>
+                Pohon (tree) adalah graf tak-berarah
+                terhubung yang tidak mengandung sirkuit.
+            </p>
+
+            <br>
+
+            <p>
+                Pohon berakar (Rooted Tree) adalah pohon
+                yang memiliki satu simpul khusus sebagai
+                akar (root).
+            </p>
+
+            <br>
+
+            <p>
+                Pohon yang salah satu simpulnya diperlakukan sebagai akar dan sisi-sisinya diberi arah sehingga menjadi graf berarah disebut pohon berakar.
+            </p>
+
+            <br>
+
+            <h3>Komponen Pohon Berakar</h3>
+
+            <br>
+
+            <p><b>Root</b> = Simpul utama yang menjadi titik awal pohon.</p>
+            <br>
+
+            <p><b>Parent</b> = Simpul yang menjadi induk dari node (simpul) lain.</p>
+            <br>
+
+            <p><b>Child</b> = Simpul  yang menjadi anak dari suatu parent.</p>
+            <br>
+
+            <p><b>Siblings</b> = Node (simpul) dengan parent sama.</p>
+            <br>
+
+            <p><b>Leaf</b> = Simpul tanpa anak.</p>
+            <br>
+
+            <p><b>Level</b> = Kedalaman node (simpul), tingkat kedalaman suatu node (simpul) dari root.</p>
+            <br>
+
+            <p><b>Height</b> = Tinggi maksimum pohon.</p>
+
+            <br>
+
+            <p>
+                <b>Path/Lintasan</b>
+                = Lintasan yang menghubungkan dua simpul.
+            </p>
+
+        </div>
+
+        <!-- KALKULATOR -->
+        <div class="card hidden" id="kalkulatorBox">
+
+            <h1>Pohon Berakar Solver</h1>
+
+            <p class="subtitle">
+                Website Matematika Diskrit
+            </p>
+
+            <label>Pilih Jenis Soal</label>
+
+            <select id="jenisSoal">
+
+                <option value="sisi">
+                    Menghitung Jumlah Sisi
+                </option>
+
+                <option value="tinggi">
+                    Menghitung Tinggi Pohon
+                </option>
+
+                <option value="derajat">
+                    Menghitung Derajat Simpul
+                </option>
+
+                <option value="level">
+                    Menentukan Level Pohon
+                </option>
+
+            </select>
+
+            <label>Masukkan Angka</label>
+
+            <input
+                type="number"
+                id="inputAngka"
+                placeholder="Masukkan angka..."
+            >
+
+            <button onclick="hitungSoal()">
+                Hitung Sekarang
+            </button>
+
+        </div>
+
+        <!-- HASIL -->
+        <div class="result-card hidden" id="hasil">
+
+            <h2>Hasil Perhitungan</h2>
+
+            <p id="output"></p>
+
+            <div id="treeVisualization"></div>
+
+            <button class="popupBtn"
+                onclick="openPopup()">
+
+                Lihat Pembuktian Manual
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- POPUP -->
+    <div class="popup" id="popup">
+
+        <div class="popup-content">
+
+            <span class="close"
+                onclick="closePopup()">
+
+                &times;
+
+            </span>
+
+            <h2>Pembuktian Manual</h2>
+
+            <p id="manualText"></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

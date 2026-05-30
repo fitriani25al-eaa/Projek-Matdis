@@ -1,0 +1,336 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+   background:linear-gradient(
+        135deg,
+        #00b4d8,
+        #38b000,
+        #6a994e
+    );
+
+    min-height:100vh;
+    padding:40px;
+}
+
+/* HERO */
+
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:50px;
+    margin-bottom:50px;
+}
+
+.hero-left{
+    flex:1;
+}
+
+.badge{
+     background:#eef7ec;
+    padding:12px 25px;
+    border-radius:30px;
+    display:inline-block;
+    color:#2e7d32;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.hero-left h1{
+    font-size:70px;
+    color:#f5fff5;
+    line-height:1.1;
+    margin-bottom:20px;
+}
+
+.hero-left p{
+   color:#edf7ee;
+    max-width:500px;
+    font-size:20px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:20px;
+}
+
+.hero-buttons button{
+    padding:18px 35px;
+    border:none;
+    border-radius:15px;
+     background:#ffd166;
+    color:#333;
+    font-size:20px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.hero-buttons button:hover{
+   background:#ffca3a;
+}
+
+/* TREE */
+
+.hero-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+
+.tree-box{
+    width:350px;
+    height:350px;
+    background:rgba(255,255,255,0.2);
+    border-radius:30px;
+    position:relative;
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.3);
+}
+
+.node{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    background:#8bc34a;
+    position:absolute;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.root-node{
+    top:40px;
+    left:140px;
+}
+
+.child1{
+    bottom:50px;
+    left:60px;
+}
+
+.child2{
+    bottom:50px;
+    right:60px;
+}
+
+.line{
+    position:absolute;
+    height:6px;
+    background:#795548;
+    border-radius:20px;
+}
+
+.line1{
+    width:120px;
+    top:145px;
+    left:75px;
+    transform:rotate(-30deg);
+}
+
+.line2{
+    width:120px;
+    top:145px;
+    right:75px;
+    transform:rotate(30deg);
+}
+
+/* CONTAINER */
+
+.container{
+    max-width:900px;
+    margin:auto;
+}
+
+/* CARD */
+
+.card,
+.materi-card,
+.result-card{
+    background:rgba(255,255,255,0.92);
+    padding:35px;
+    border-radius:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    margin-bottom:25px;
+}
+
+.card h1{
+    text-align:center;
+    color:#2e7d32;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    text-align:center;
+    color:#558b2f;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#2e7d32;
+    margin-bottom:20px;
+}
+
+h3{
+    color:#558b2f;
+}
+
+label{
+    display:block;
+    margin-bottom:10px;
+    font-weight:bold;
+}
+
+select,
+input{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:#f1f8e9;
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    border-radius:15px;
+    background:linear-gradient(to right,#5c8d4e,#7fb77e);
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.result-card{
+    display:none;
+}
+
+/* POPUP */
+
+.popup{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+}
+
+.popup-content{
+    background:white;
+    width:90%;
+    max-width:500px;
+    margin:100px auto;
+    padding:30px;
+    border-radius:20px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:30px;
+    cursor:pointer;
+}
+
+/* HIDDEN */
+
+.hidden{
+    display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-left h1{
+        font-size:45px;
+    }
+
+    .hero-buttons{
+        justify-content:center;
+    }
+
+}
+
+#treeVisualization{
+    margin-top:25px;
+    padding:25px;
+    background:#f8fff6;
+    border-radius:20px;
+    text-align:center;
+    overflow-x:auto;
+}
+
+.tree-level{
+    display:flex;
+    justify-content:center;
+    gap:25px;
+    margin:20px 0;
+}
+
+.treeNode{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#8bc34a;
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+    font-size:22px;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.highlight{
+    background:#ff9800;
+}
+
+/* =========================
+   TREE VISUALIZATION SVG
+========================= */
+
+#treeVisualization{
+    margin-top:25px;
+    padding:20px;
+    background:#f8fff6;
+    border-radius:20px;
+    overflow:auto;
+}
+
+.svgTree{
+    width:100%;
+    min-height:300px;
+}
+
+.nodeCircle{
+    fill:#4caf50;
+    stroke:white;
+    stroke-width:3;
+}
+
+.nodeText{
+    fill:white;
+    font-size:14px;
+    font-weight:bold;
+    text-anchor:middle;
+    dominant-baseline:middle;
+}
